@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মেহেদি বেয়ারিং সেন্টার | অনলাইন অর্ডার</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'SolaimanLipi', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ff9800;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info p {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        
+        .contact-info i {
+            color: #ff9800;
+        }
+        
+        .phone {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff9800;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: #f0f0f0;
+            color: #1e3c72;
+        }
+        
+        .nav-links a.active {
+            color: #1e3c72;
+            border-bottom: 3px solid #ff9800;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: #1e3c72;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #ff9800;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #1e3c72;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .quantity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: #f0f0f0;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        
+        /* Order Form */
+        .order-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Cart Summary */
+        .cart-summary {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            text-align: right;
+            padding-top: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ff9800;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #ff9800;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links a {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        /* Whatsapp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/8801XXXXXXXXX?text=আমি%20আপনার%20ওয়েবসাইট%20থেকে%20বেয়ারিং%20অর্ডার%20দিতে%20চাই" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cogs"></i>
+                    <div>
+                        <h1>মেহেদি বেয়ারিং সেন্টার</h1>
+                        <p>সকল প্রকার বেয়ারিং, সীল, গ্যাসকেট ও ইন্ডাস্ট্রিয়াল পণ্য</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone-alt"></i> কল করুন: <span class="phone">০১৭১২-৩৪৫৬৭৮</span></p>
+                    <p><i class="fas fa-clock"></i> সময়: সকাল ৯টা - রাত ১০টা</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ঢাকা-ময়মনসিংহ হাইওয়ে, গাজীপুর</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home" class="active">হোম</a></li>
+                <li><a href="#products">পণ্যসমূহ</a></li>
+                <li><a href="#order">অর্ডার করুন</a></li>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>বাংলাদেশের নির্ভরযোগ্য বেয়ারিং সরবরাহকারী</h2>
+            <p>২০+ বছর ধরে আমরা সর্বোচ্চ মানের ইন্ডাস্ট্রিয়াল বেয়ারিং, সীল এবং যন্ত্রাংশ সরবরাহ করে আসছি। এখন অনলাইনেও অর্ডার করুন!</p>
+            <a href="#order" class="btn btn-large">এখনই অর্ডার করুন</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container">
+        <h2 class="section-title">আমাদের পণ্যসমূহ</h2>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="product-info">
+                    <h3>বল বেয়ারিং (Ball Bearing)</h3>
+                    <p>সকল সাইজের উচ্চমানের বল বেয়ারিং। জাপানি ও জার্মান টেকনোলজি।</p>
+                    <span class="price">৳ ৩৫০ - ৳ ২,৫০০</span>
+                    <div class="quantity">
+                        <button class="quantity-btn" onclick="decreaseQuantity('product1')">-</button>
+                        <input type="text" id="product1" class="quantity-input" value="0" readonly>
+                        <button class="quantity-btn" onclick="increaseQuantity('product1')">+</button>
+                    </div>
+                    <button class="btn" onclick="addToCart('বল বেয়ারিং', 350, 'product1')">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <div class="product-info">
+                    <h3>রোলার বেয়ারিং (Roller Bearing)</h3>
+                    <p>হেভি ডিউটি রোলার বেয়ারিং। শিল্পকারখানার জন্য উপযোগী।</p>
+                    <span class="price">৳ ৫০০ - ৳ ৫,০০০</span>
+                    <div class="quantity">
+                        <button class="quantity-btn" onclick="decreaseQuantity('product2')">-</button>
+                        <input type="text" id="product2" class="quantity-input" value="0" readonly>
+                        <button class="quantity-btn" onclick="increaseQuantity('product2')">+</button>
+                    </div>
+                    <button class="btn" onclick="addToCart('রোলার বেয়ারিং', 500, 'product2')">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-oil-can"></i>
+                </div>
+                <div class="product-info">
+                    <h3>সীল ও গ্যাসকেট (Seal & Gasket)</h3>
+                    <p>সকল ধরনের মেশিনের জন্য রাবার, নিওপ্রিন ও সিলিকন সীল।</p>
+                    <span class="price">৳ ১০০ - ৳ ৮০০</span>
+                    <div class="quantity">
+                        <button class="quantity-btn" onclick="decreaseQuantity('product3')">-</button>
+                        <input type="text" id="product3" class="quantity-input" value="0" readonly>
+                        <button class="quantity-btn" onclick="increaseQuantity('product3')">+</button>
+                    </div>
+                    <button class="btn" onclick="addToCart('সীল ও গ্যাসকেট', 100, 'product3')">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="product-info">
+                    <h3>ট্রাক ও গাড়ির বেয়ারিং</h3>
+                    <p>সকল ব্র্যান্ডের গাড়ি, ট্রাক ও বাসের জন্য অরিজিনাল বেয়ারিং।</p>
+                    <span class="price">৳ ৮০০ - ৳ ১০,০০০</span>
+                    <div class="quantity">
+                        <button class="quantity-btn" onclick="decreaseQuantity('product4')">-</button>
+                        <input type="text" id="product4" class="quantity-input" value="0" readonly>
+                        <button class="quantity-btn" onclick="increaseQuantity('product4')">+</button>
+                    </div>
+                    <button class="btn" onclick="addToCart('ট্রাক বেয়ারিং', 800, 'product4')">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="container">
+        <h2 class="section-title">অনলাইন অর্ডার ফর্ম</h2>
+        
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+            <h3>আপনার অর্ডার সমূহ</h3>
+            <div id="cart-items">
+                <!-- Cart items will be added here by JavaScript -->
+                <p id="empty-cart">আপনার কার্টে কোন পণ্য নেই</p>
+            </div>
+            <div class="cart-total">
+                মোটঃ ৳ <span id="total-price">0</span>
+            </div>
+        </div>
+        
+        <!-- Customer Details Form -->
+        <div class="order-form">
+            <h3>গ্রাহক তথ্য</h3>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">আপনার নাম *</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">মোবাইল নম্বর *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">ঠিকানা *</label>
+                    <textarea id="address" class="form-control" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="district">জেলা</label>
+                        <input type="text" id="district" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="payment">পেমেন্ট পদ্ধতি</label>
+                        <select id="payment" class="form-control">
+                            <option value="cash">ক্যাশ অন ডেলিভারি</option>
+                            <option value="bkash">bKash</option>
+                            <option value="nagad">Nagad</option>
+                            <option value="rocket">Rocket</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">বিশেষ নির্দেশনা (যদি থাকে)</label>
+                    <textarea id="notes" class="form-control"></textarea>
+                </div>
+                
+                <button type="submit" class="btn">অর্ডার কনফার্ম করুন</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">কেন আমাদের পণ্য কিনবেন?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>দ্রুত ডেলিভারি</h3>
+                <p>ঢাকা ও এর আশেপাশে ২৪ ঘন্টার মধ্যে ডেলিভারি। অন্য জেলায় ২-৩ দিনে।</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-award"></i>
+                <h3>গ্যারান্টি সহ পণ্য</h3>
+                <p>সকল পণ্যের উপর ৬ মাস থেকে ১ বছর ওয়ারেন্টি প্রদান করা হয়।</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>২৪/৭ সাপোর্ট</h3>
+                <p>যেকোনো টেকনিক্যাল সমস্যায় আমাদের এক্সপার্ট টিমের সাথে যোগাযোগ করুন।</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>যৌক্তিক মূল্য</h3>
+                <p>সরাসরি ইমপোর্টার হওয়ায় সর্বনিম্ন মূল্যে পণ্য সরবরাহ করা হয়।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>মেহেদি বেয়ারিং সেন্টার</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ঢাকা-ময়মনসিংহ হাইওয়ে, চান্দনা চৌরাস্তা, গাজীপুর</p>
+                    <p><i class="fas fa-phone"></i> ০১৭১২-৩৪৫৬৭৮, ০১৯১২-৯৮৭৬৫৪</p>
+                    <p><i class="fas fa-envelope"></i> mehedibearing@gmail.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>গুরুত্বপূর্ণ লিংক</h3>
+                    <p><a href="#products" style="color: white; text-decoration: none;">পণ্যের তালিকা</a></p>
+                    <p><a href="#order" style="color: white; text-decoration: none;">অর্ডার করুন</a></p>
+                    <p><a href="#" style="color: white; text-decoration: none;">ওয়ারেন্টি পলিসি</a></p>
+                    <p><a href="#" style="color: white; text-decoration: none;">রিটার্ন পলিসি</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ব্যবসায়িক সময়</h3>
+                    <p>শনিবার - বৃহস্পতিবার: সকাল ৯টা - রাত ১০টা</p>
+                    <p>শুক্রবার: সকাল ১০টা - দুপুর ১টা, বিকাল ৪টা - রাত ১০টা</p>
+                    <p>সরকারি ছুটির দিনেও খোলা</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; ২০২৩ মেহেদি বেয়ারিং সেন্টার। সকল স্বত্ব সংরক্ষিত।</p>
+                <p>ওয়েবসাইট ডিজাইন: আপনার নাম</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart array to store items
+        let cart = [];
+        let totalPrice = 0;
+        
+        // Function to increase quantity
+        function increaseQuantity(productId) {
+            let input = document.getElementById(productId);
+            let currentValue = parseInt(input.value);
+            input.value = currentValue + 1;
+        }
+        
+        // Function to decrease quantity
+        function decreaseQuantity(productId) {
+            let input = document.getElementById(productId);
+            let currentValue = parseInt(input.value);
+            if(currentValue > 0) {
+                input.value = currentValue - 1;
+            }
+        }
+        
+        // Function to add item to cart
+        function addToCart(productName, productPrice, productId) {
+            let quantityInput = document.getElementById(productId);
+            let quantity = parseInt(quantityInput.value);
+            
+            if(quantity <= 0) {
+                alert("দয়া করে কমপক্ষে ১টি পণ্য সিলেক্ট করুন");
+                return;
+            }
+            
+            // Check if product already in cart
+            let existingItemIndex = cart.findIndex(item => item.name === productName);
+            
+            if(existingItemIndex !== -1) {
+                // Update existing item quantity
+                cart[existingItemIndex].quantity += quantity;
+                cart[existingItemIndex].total = cart[existingItemIndex].quantity * cart[existingItemIndex].price;
+            } else {
+                // Add new item to cart
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity,
+                    total: productPrice * quantity
+                });
+            }
+            
+            // Reset quantity input
+            quantityInput.value = 0;
+            
+            // Update cart display
+            updateCartDisplay();
+            
+            // Show success message
+            alert(`${quantity}টি ${productName} আপনার কার্টে যোগ হয়েছে`);
+        }
+        
+        // Function to update cart display
+        function updateCartDisplay() {
+            let cartItemsContainer = document.getElementById("cart-items");
+            let totalPriceElement = document.getElementById("total-price");
+            let emptyCartMessage = document.getElementById("empty-cart");
+            
+            // Clear previous cart items
+            cartItemsContainer.innerHTML = "";
+            
+            // Reset total price
+            totalPrice = 0;
+            
+            // Check if cart is empty
+            if(cart.length === 0) {
+                emptyCartMessage.style.display = "block";
+                totalPriceElement.textContent = "0";
+                return;
+            }
+            
+            // Hide empty cart message
+            emptyCartMessage.style.display = "none";
+            
+            // Add each cart item to display
+            cart.forEach((item, index) => {
+                totalPrice += item.total;
+                
+                let cartItem = document.createElement("div");
+                cartItem.className = "cart-item";
+                cartItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>${item.quantity} x ৳${item.price}</small>
+                    </div>
+                    <div>
+                        ৳${item.total}
+                        <button onclick="removeFromCart(${index})" style="margin-left: 10px; background: #ff4444; color: white; border: none; padding: 3px 8px; border-radius: 3px; cursor: pointer;">X</button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // Update total price
+            totalPriceElement.textContent = totalPrice;
+        }
+        
+        // Function to remove item from cart
+        function removeFromCart(index) {
+            if(confirm("আপনি কি এই পণ্যটি কার্ট থেকে মুছতে চান?")) {
+                cart.splice(index, 1);
+                updateCartDisplay();
+            }
+        }
+        
+        // Handle order form submission
+        document.getElementById("orderForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Check if cart is empty
+            if(cart.length === 0) {
+                alert("দয়া করে কার্টে কমপক্ষে একটি পণ্য যোগ করুন");
+                return;
+            }
+            
+            // Get form values
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let address = document.getElementById("address").value;
+            let district = document.getElementById("district").value;
+            let payment = document.getElementById("payment").value;
+            let notes = document.getElementById("notes").value;
+            
+            // Create order summary
+            let orderSummary = `মেহেদি বেয়ারিং সেন্টার - অর্ডার সাবমিশন\n\n`;
+            orderSummary += `গ্রাহকের নাম: ${name}\n`;
+            orderSummary += `ফোন: ${phone}\n`;
+            orderSummary += `ঠিকানা: ${address}\n`;
+            orderSummary += `জেলা: ${district}\n`;
+            orderSummary += `পেমেন্ট: ${payment}\n`;
+            orderSummary += `নির্দেশনা: ${notes}\n\n`;
+            orderSummary += `অর্ডারকৃত পণ্য:\n`;
+            
+            cart.forEach(item => {
+                orderSummary += `- ${item.name}: ${item.quantity} x ৳${item.price} = ৳${item.total}\n`;
+            });
+            
+            orderSummary += `\nমোট মূল্য: ৳${totalPrice}\n\n`;
+            orderSummary += `অর্ডারটি কনফার্ম করতে WhatsApp এ মেসেজ পাঠান: ০১৭১২-৩৪৫৬৭৮`;
+            
+            // Show order summary
+            alert(orderSummary);
+            
+            // Prepare WhatsApp message
+            let whatsappMessage = encodeURIComponent(orderSummary);
+            let whatsappNumber = "8801712345678"; // Replace with your WhatsApp number
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+            
+            // Reset form and cart
+            document.getElementById("orderForm").reset();
+            cart = [];
+            updateCartDisplay();
+            
+            // Show success message
+            alert("আপনার অর্ডার সফলভাবে সাবমিট হয়েছে! WhatsApp এ মেসেজ পাঠানোর জন্য একটি নতুন উইন্ডো খুলছে।");
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
